@@ -10,7 +10,7 @@ import numpy as np
 
 SEED = 24
 NOISE_SIZE = 1_000
-MAX_LAG = 24
+MAX_LAG = 40
 DATA_PATH = Path(__file__).resolve().parent.parent / "AirPassengers.csv"
 
 
@@ -55,7 +55,7 @@ def main():
         print(f"  Ngưỡng tham chiếu 95%: ±{bound:.4f}")
         print(f"  Trong dải: {(~outside).sum()}/{MAX_LAG}")
         print(f"  Ngoài dải: {outside.sum()}/{MAX_LAG}, lag {outside_lags.tolist()}")
-        for lag in (1, 12, 24):
+        for lag in (1, *range(12, MAX_LAG, 12), MAX_LAG):
             print(f"  ACF({lag}) = {acf[lag - 1]:.4f}")
 
         axis.axhspan(-bound, bound, color="#dce8f1")
@@ -77,7 +77,7 @@ def main():
     axes[0].set_yticks([-0.1, -0.05, 0, 0.05, 0.1])
     axes[1].set_yticks([0, 0.25, 0.5, 0.75, 1])
     axes[0].tick_params(labelbottom=True)
-    axes[-1].set_xticks([1, 4, 8, 12, 16, 20, 24])
+    axes[-1].set_xticks([1, *range(4, MAX_LAG + 1, 4)])
     axes[-1].set_xlabel("Độ trễ (lag)")
     axes[-1].set_xlim(0.4, MAX_LAG + 0.6)
 
